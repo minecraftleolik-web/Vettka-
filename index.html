@@ -144,7 +144,7 @@ function bootProgress(width,title,detail){bootFill.style.width=width+'%';bootTex
 function finishBoot(){if(bootFinished||!window.THREE)return;bootProgress(67,'Загружаем игровые компоненты…','3D-движок подключён · подготовка игры');setTimeout(()=>{if(bootFinished)return;bootProgress(88,'Подготавливаем персонажей, предметы и обучение…','Игровые системы готовы');setTimeout(()=>{if(bootFinished)return;bootFinished=true;clearTimeout(bootTimer);bootProgress(100,'Всё готово!','Меню и управление готовы');setTimeout(()=>{boot.style.display='none';showCover()},350)},450)},450)}
 function bootFailed(){if(bootFinished)return;bootProgress(0,'Не удалось загрузить 3D-движок','Проверь подключение и попробуй ещё раз');bootRetry.style.display='inline-block'}
 bootProgress(18,'Запускаем City Run…','Страница и интерфейс загружены');
-async function loadThree(){
+async async function loadThree(){
  if(window.THREE){finishBoot();return}
  const sources=[
   './three.min.js',
